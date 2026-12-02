@@ -20,18 +20,14 @@ print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
 
 counts = Counter(data)
 position = 'r'
-while(True):
-    max = ''
+while len(counts) > 0:
+    max_item = ''
     max_dist = 0
-    for n in counts.keys():
-        if counts[n] > 0:
-            if distance(position, n) > max_dist:
-                max_val = n
-                max_dist = distance(position, n)
-    if max_dist == 0:
-        break
-    part2 += max_dist + 6 * (counts[max_val] - 1)
-    position = max_val
-    del counts[max_val]
-
+    for item, count in counts.items():
+        if distance(position, item) > max_dist:
+            max_dist = distance(position, item)
+            max_item = item
+    part2 += max_dist + 6 * (counts[max_item] - 1)
+    position = max_item
+    del counts[max_item]
 print(f"Part 2: {part2} ({perf_counter() - start:.4f} seconds)")
