@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+
+from time import perf_counter
+
+def distance(a, b):
+    nodes = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
+    return 6 - (nodes[a] - nodes[b]) % 6
+
+with open("inputs/2") as f:
+    data = f.read().rstrip("\n")
+
+part1 = part2 = 0
+start = perf_counter()
+position = 'r'
+for char in data:
+    part1 += distance(position, char)
+    position = char
+print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
+
+start = perf_counter()
+part2 = len(data) * 6 - 5
+print(f"Part 2: {part2} ({perf_counter() - start:.4f} seconds)")
