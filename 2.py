@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 from time import perf_counter
+from collections import Counter
 
 def distance(a, b):
     nodes = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
@@ -17,6 +18,20 @@ for char in data:
     position = char
 print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
 
-start = perf_counter()
-part2 = len(data) * 6 - 5
+counts = dict(Counter(data))
+position = 'r'
+while(True):
+    max = ''
+    max_dist = 0
+    for n in counts.keys():
+        if counts[n] > 0:
+            if distance(position, n) > max_dist:
+                max_val = n
+                max_dist = distance(position, n)
+    if max_dist == 0:
+        break
+    part2 += max_dist + 6 * (counts[max_val] - 1)
+    position = max_val
+    counts[max_val] = 0
+
 print(f"Part 2: {part2} ({perf_counter() - start:.4f} seconds)")
