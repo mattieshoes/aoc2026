@@ -18,7 +18,7 @@ for char in data:
     position = char
 print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
 
-counts = dict(Counter(data))
+counts = Counter(data)
 position = 'r'
 while(True):
     max = ''
@@ -32,6 +32,6 @@ while(True):
         break
     part2 += max_dist + 6 * (counts[max_val] - 1)
     position = max_val
-    counts[max_val] = 0
+    del counts[max_val]
 
 print(f"Part 2: {part2} ({perf_counter() - start:.4f} seconds)")
