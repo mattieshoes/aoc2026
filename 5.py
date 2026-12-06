@@ -49,7 +49,7 @@ print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
 
 # Realized I did  the wrong solution -- could simply track new nodes and expand them.
 # But since I already wrote the code for part 1, it turns out to be efficient enough
-# for part 2
+# for part 2 with memoization
 
 result_size = len(results)
 for depth in range(4, int(1e9)):
