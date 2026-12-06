@@ -3,6 +3,27 @@
 from time import perf_counter
 from collections import namedtuple
 
+start = perf_counter()
+# parse input into a hash id -> set()
+# fill in the missing values so we have a complete map
+# of connections to each light
+with open("inputs/6") as f:
+    lines = f.read().rstrip("\n").split("\n")
+lights = {}
+for line in lines:
+    fields = line.split("-")
+    light = int(fields[0])
+    connections = [int(n) for n in fields[1].split(",")]
+    if light not in lights:
+        lights[light] = set()
+    for c in connections:
+        if c not in lights:
+            lights[c] = set()
+        lights[light].add(c)
+        lights[c].add(light)
+dimension = int(len(lights) ** 0.5)
+part1 = part2 = 0
+
 Point = namedtuple("Point", ["x", "y"])
 
 # returns a set of neighboring nodes on the grid
@@ -83,28 +104,6 @@ def construct_grid(lights, dimension):
                 solved.add(val)
     return grid
 
-start = perf_counter()
-# parse input into a hash id -> set()
-# fill in the missing values so we have a complete map
-# of connections to each light
-with open("inputs/6") as f:
-    lines = f.read().rstrip("\n").split("\n")
-lights = {}
-for line in lines:
-    fields = line.split("-")
-    light = int(fields[0])
-    connections = [int(n) for n in fields[1].split(",")]
-    if light not in lights:
-        lights[light] = set()
-    for c in connections:
-        if c not in lights:
-            lights[c] = set()
-        lights[light].add(c)
-        lights[c].add(light)
-dimension = int(len(lights) ** 0.5)
-    
-part1 = part2 = 0
-
 grid = construct_grid(lights, dimension)
 center = dimension//2
 part1 = grid[Point(center, center)]
@@ -137,7 +136,7 @@ def flip(grid, dimension, modes):
 
 # there are 8 possible orientations of our grid
 # just generate all of them
-# original, flip x axis, flip y axis, flip both
+# original, flip x, flip y, flip both
 # invert (swap x/y), flip x, flip y, flip both
 grids = [grid]
 grids.append(flip(grid, dimension, ["x"]))
