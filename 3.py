@@ -3,7 +3,6 @@
 from time import perf_counter
 from collections import namedtuple
 
-
 with open("inputs/3") as f:
     data = f.read().rstrip("\n").split("\n")
 
@@ -34,6 +33,8 @@ print(f"Part 1: {part1} ({perf_counter() - start:.4f} seconds)")
 # Part 2, look for rotated squares using x and y offsets.
 # break early if rotating pushes the farthest corrner off the bottom or 
 # the leftmost corner off the side
+# Should realy pick pairs of trees and use those to define the squares
+# for testing.  But whatever
 for tree in trees:
     for x_off in range(1, x_dim - tree.x):
         for y_off in range(0, y_dim - tree.y):
