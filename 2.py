@@ -3,12 +3,12 @@
 from time import perf_counter
 from collections import Counter
 
+with open("inputs/2") as f:
+    data = f.read().rstrip("\n")
+
 def distance(a, b):
     nodes = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
     return 6 - (nodes[a] - nodes[b]) % 6
-
-with open("inputs/2") as f:
-    data = f.read().rstrip("\n")
 
 part1 = part2 = 0
 start = perf_counter()
